@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anthony's Weekly Budget Tracker - Kenya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header h1 span {
+            color: #f39c12;
+            font-size: 0.7em;
+            background: #fff3e0;
+            padding: 5px 15px;
+            border-radius: 50px;
+            margin-left: 15px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .income-badge {
+            background: #27ae60;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.3em;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        /* Main Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f39c12;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2 i {
+            font-size: 1.3em;
+        }
+        
+        /* Budget Table */
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .budget-table tr {
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .budget-table tr:last-child {
+            border-bottom: none;
+        }
+        
+        .budget-table td {
+            padding: 12px 5px;
+        }
+        
+        .budget-table .category {
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        .budget-table .amount {
+            font-weight: bold;
+            color: #27ae60;
+            text-align: right;
+        }
+        
+        .budget-table .percentage {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            text-align: right;
+        }
+        
+        .total-row {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        .total-row td {
+            padding-top: 15px;
+            border-top: 2px solid #f39c12;
+        }
+        
+        /* Progress Bars */
+        .progress-section {
+            margin-top: 20px;
+        }
+        
+        .progress-item {
+            margin-bottom: 15px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        .fill-essentials { background: #3498db; }
+        .fill-savings { background: #27ae60; }
+        .fill-investment { background: #f39c12; }
+        .fill-lifestyle { background: #e74c3c; }
+        
+        /* Daily Tracker */
+        .tracker-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .tracker-table th {
+            background: #f8f9fa;
+            padding: 12px 5px;
+            text-align: left;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .tracker-table td {
+            padding: 10px 5px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .tracker-table input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        .tracker-table input:focus {
+            outline: none;
+            border-color: #f39c12;
+        }
+        
+        .daily-total {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .weekly-total {
+            background: #fff3e0;
+            font-weight: bold;
+        }
+        
+        /* Tips Section */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tip-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .tip-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .tip-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        /* Projections */
+        .projections {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .projection-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .projection-card .period {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .projection-card .amount {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        /* Buttons */
+        .btn {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .btn:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .btn-reset {
+            background: #95a5a6;
+        }
+        
+        .btn-reset:hover {
+            background: #7f8c8d;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .projections {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* M-Pesa Colors */
+        .mpesa {
+            color: #4aa96c;
+        }
+        
+        /* Kenyan Flag Colors */
+        .kenya-green { color: #006233; }
+        .kenya-red { color: #bb0000; }
+        .kenya-black { color: #000000; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>
+                Anthony's Weekly Budget 🇰🇪
+                <span>KES 6,000/week</span>
+            </h1>
+            <p>Track your income, expenses, and build wealth — the Kenyan way</p>
+            <div class="income-badge">
+                💰 Weekly Income: KES 6,000
+            </div>
+        </div>
+        
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Left Column - Budget Breakdown -->
+            <div class="card">
+                <h2>
+                    📊 Budget Breakdown
+                </h2>
+                <table class="budget-table">
+                    <tr>
+                        <td class="category">🏍️ Bike (Fuel/Maintenance)</td>
+                        <td class="amount">KES 2,000</td>
+                        <td class="percentage">33.3%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">🏠 Rent</td>
+                        <td class="amount">KES 1,400</td>
+                        <td class="percentage">23.3%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">🍲 Food (Groceries)</td>
+                        <td class="amount">KES 1,000</td>
+                        <td class="percentage">16.7%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">📱 Airtime & Data</td>
+                        <td class="amount">KES 300</td>
+                        <td class="percentage">5.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">⚡ Electricity/Tokens</td>
+                        <td class="amount">KES 200</td>
+                        <td class="percentage">3.3%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">🚿 Water & Household</td>
+                        <td class="amount">KES 100</td>
+                        <td class="percentage">1.7%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">💪 Health & Wellness</td>
+                        <td class="amount">KES 200</td>
+                        <td class="percentage">3.3%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">💰 Savings (Emergency)</td>
+                        <td class="amount">KES 300</td>
+                        <td class="percentage">5.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">📈 Investment (SACCO/MMF)</td>
+                        <td class="amount">KES 300</td>
+                        <td class="percentage">5.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">🧠 Personal Growth</td>
+                        <td class="amount">KES 100</td>
+                        <td class="percentage">1.7%</td>
+                    </tr>
+                    <tr>
+                        <td class="category">🎉 Lifestyle (Entertainment)</td>
+                        <td class="amount">KES 100</td>
+                        <td class="percentage">1.7%</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td class="category">TOTAL</td>
+                        <td class="amount">KES 6,000</td>
+                        <td class="percentage">100%</td>
+                    </tr>
+                </table>
+                
+                <div class="progress-section">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Essentials (Bike + Rent + Food)</span>
+                            <span>KES 4,400 (73.3%)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-essentials" style="width: 73.3%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Savings & Investments</span>
+                            <span>KES 600 (10%)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-savings" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Health & Personal Growth</span>
+                            <span>KES 300 (5%)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-investment" style="width: 5%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Lifestyle (Wants)</span>
+                            <span>KES 100 (1.7%)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill fill-lifestyle" style="width: 1.7%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Daily Tracker -->
+            <div class="card">
+                <h2>
+                    📝 Daily Spending Tracker
+                </h2>
+                <table class="tracker-table" id="trackerTable">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Bike</th>
+                            <th>Food</th>
+                            <th>Airtime</th>
+                            <th>Other</th>
+                            <th>Daily Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td><input type="number" id="monBike" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="monFood" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="monAirtime" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="monOther" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td id="monTotal" class="daily-total">KES 0</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td><input type="number" id="tueBike" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="tueFood" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="tueAirtime" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="tueOther" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td id="tueTotal" class="daily-total">KES 0</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td><input type="number" id="wedBike" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="wedFood" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="wedAirtime" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="wedOther" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td id="wedTotal" class="daily-total">KES 0</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td><input type="number" id="thuBike" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="thuFood" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="thuAirtime" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="thuOther" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td id="thuTotal" class="daily-total">KES 0</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td><input type="number" id="friBike" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="friFood" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="friAirtime" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="friOther" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td id="friTotal" class="daily-total">KES 0</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td><input type="number" id="satBike" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="satFood" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="satAirtime" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="satOther" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td id="satTotal" class="daily-total">KES 0</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td><input type="number" id="sunBike" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="sunFood" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="sunAirtime" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td><input type="number" id="sunOther" value="0" min="0" step="10" onchange="updateDailyTotals()"></td>
+                            <td id="sunTotal" class="daily-total">KES 0</td>
+                        </tr>
+                        <tr class="weekly-total">
+                            <td colspan="5"><strong>WEEKLY TOTAL</strong></td>
+                            <td id="weeklyTotal" class="daily-total"><strong>KES 0</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn" onclick="saveTracker()">💾 Save Tracker</button>
+                    <button class="btn btn-reset" onclick="resetTracker()">🔄 Reset Week</button>
+                </div>
+                
+                <div id="budgetAlert" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
+            </div>
+        </div>
+        
+        <!-- Savings Projections -->
+        <div class="card" style="margin-bottom: 25px;">
+            <h2>
+                📈 Wealth Building Projections
+            </h2>
+            <div class="projections">
+                <div class="projection-card">
+                    <div class="period">1 Month</div>
+                    <div class="amount">KES 2,400</div>
+                    <div style="color: #7f8c8d; font-size: 0.8em;">Savings + Investment</div>
+                </div>
+                <div class="projection-card">
+                    <div class="period">3 Months</div>
+                    <div class="amount">KES 7,200</div>
+                    <div style="color: #7f8c8d; font-size: 0.8em;">+ interest</div>
+                </div>
+                <div class="projection-card">
+                    <div class="period">6 Months</div>
+                    <div class="amount">KES 14,400</div>
+                    <div style="color: #7f8c8d; font-size: 0.8em;">+ compound interest</div>
+                </div>
+                <div class="projection-card">
+                    <div class="period">1 Year</div>
+                    <div class="amount">KES 28,800</div>
+                    <div style="color: #7f8c8d; font-size: 0.8em;">+ dividends</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tips Grid -->
+        <div class="card" style="margin-bottom: 25px;">
+            <h2>
+                💡 Smart Money Tips
+            </h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>🏍️ Bike Fuel Savings</h3>
+                    <p>Target KES 400/day max. Check tire pressure weekly to save fuel. Use fuel rewards apps when available.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🍲 Smart Food Budget</h3>
+                    <p>KES 143/day. Buy sukuma wiki (KES 50), cabbage (KES 80), beans in bulk. Cook at home always.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>💰 Pay Yourself First</h3>
+                    <p>Transfer KES 600 to savings/investment on Friday before spending anything. Automate with M-Shwari.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>📱 M-Pesa Tips</h3>
+                    <p>Use M-Shwari Lock for savings. KCB M-Pesa for investments. Avoid Fuliza for non-emergencies.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🥗 Healthy & Cheap</h3>
+                    <p>Sukuma wiki, oranges, bananas, eggs. Drink water instead of soda (save KES 100+/week).</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🎯 24-Hour Rule</h3>
+                    <p>Wait 24 hours before any non-essential purchase over KES 500. Impulse kills wealth.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Checklist -->
+        <div class="card" style="margin-bottom: 25px;">
+            <h2>
+                ✅ Weekly Financial Discipline Checklist
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check1"> <label for="check1">Save KES 600 first (Savings + Investment)</label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check2"> <label for="check2">Pay rent KES 1,400 on time</label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check3"> <label for="check3">Bike fuel ≤ KES 400/day</label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check4"> <label for="check4">Cook all meals at home</label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check5"> <label for="check5">No impulse buys (24-hour rule)</label>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="check6"> <label for="check6">Sunday review & plan next week</label>
+                </div>
+            </div>
+            <button class="btn" onclick="resetChecklist()" style="margin-top: 20px;">🔄 Reset Checklist</button>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>🇰🇪 Made for Anthony • Every shilling has a job • Build wealth, live well • KES 6,000/week</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">Data saves in your browser • Refresh to persist</p>
+        </div>
+    </div>
+    
+    <script>
+        // Load saved data on page load
+        window.onload = function() {
+            loadTracker();
+            loadChecklist();
+        };
+        
+        // Update daily totals
+        function updateDailyTotals() {
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+            let weeklyTotal = 0;
+            
+            days.forEach(day => {
+                const bike = parseFloat(document.getElementById(day + 'Bike').value) || 0;
+                const food = parseFloat(document.getElementById(day + 'Food').value) || 0;
+                const airtime = parseFloat(document.getElementById(day + 'Airtime').value) || 0;
+                const other = parseFloat(document.getElementById(day + 'Other').value) || 0;
+                
+                const dailyTotal = bike + food + airtime + other;
+                document.getElementById(day + 'Total').innerHTML = 'KES ' + dailyTotal.toLocaleString();
+                
+                weeklyTotal += dailyTotal;
+            });
+            
+            document.getElementById('weeklyTotal').innerHTML = '<strong>KES ' + weeklyTotal.toLocaleString() + '</strong>';
+            
+            // Budget alert
+            checkBudget(weeklyTotal);
+        }
+        
+        // Check budget against weekly income
+        function checkBudget(weeklyTotal) {
+            const income = 6000;
+            const alertBox = document.getElementById('budgetAlert');
+            
+            if (weeklyTotal > income) {
+                alertBox.style.display = 'block';
+                alertBox.style.background = '#fdeded';
+                alertBox.style.color = '#e74c3c';
+                alertBox.style.border = '1px solid #e74c3c';
+                alertBox.innerHTML = '⚠️ WARNING: You\'ve spent KES ' + (weeklyTotal - income).toLocaleString() + ' more than your weekly income!';
+            } else if (weeklyTotal > income * 0.9) {
+                alertBox.style.display = 'block';
+                alertBox.style.background = '#fff3e0';
+                alertBox.style.color = '#f39c12';
+                alertBox.style.border = '1px solid #f39c12';
+                alertBox.innerHTML = '⚠️ CAUTION: You\'ve spent KES ' + weeklyTotal.toLocaleString() + ' (over 90% of income). Save more!';
+            } else {
+                alertBox.style.display = 'none';
+            }
+        }
+        
+        // Save tracker data to localStorage
+        function saveTracker() {
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+            const categories = ['Bike', 'Food', 'Airtime', 'Other'];
+            
+            days.forEach(day => {
+                categories.forEach(cat => {
+                    const value = document.getElementById(day + cat).value;
+                    localStorage.setItem(day + cat, value);
+                });
+            });
+            
+            alert('✅ Tracker saved! Your data will be here when you return.');
+        }
+        
+        // Load tracker data from localStorage
+        function loadTracker() {
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+            const categories = ['Bike', 'Food', 'Airtime', 'Other'];
+            
+            days.forEach(day => {
+                categories.forEach(cat => {
+                    const saved = localStorage.getItem(day + cat);
+                    if (saved !== null) {
+                        document.getElementById(day + cat).value = saved;
+                    }
+                });
+            });
+            
+            updateDailyTotals();
+        }
+        
+        // Reset tracker for new week
+        function resetTracker() {
+            if (confirm('Start a new week? Current data will be cleared.')) {
+                const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+                const categories = ['Bike', 'Food', 'Airtime', 'Other'];
+                
+                days.forEach(day => {
+                    categories.forEach(cat => {
+                        document.getElementById(day + cat).value = 0;
+                        localStorage.removeItem(day + cat);
+                    });
+                });
+                
+                updateDailyTotals();
+            }
+        }
+        
+        // Save checklist state
+        function saveChecklist() {
+            for (let i = 1; i <= 6; i++) {
+                const check = document.getElementById('check' + i).checked;
+                localStorage.setItem('check' + i, check);
+            }
+        }
+        
+        // Load checklist state
+        function loadChecklist() {
+            for (let i = 1; i <= 6; i++) {
+                const saved = localStorage.getItem('check' + i);
+                if (saved !== null) {
+                    document.getElementById('check' + i).checked = (saved === 'true');
+                }
+            }
+        }
+        
+        // Reset checklist
+        function resetChecklist() {
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById('check' + i).checked = false;
+                localStorage.setItem('check' + i, false);
+            }
+        }
+        
+        // Auto-save checkboxes when clicked
+        for (let i = 1; i <= 6; i++) {
+            document.getElementById('check' + i).addEventListener('change', saveChecklist);
+        }
+    </script>
+</body>
+</html>
